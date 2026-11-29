@@ -86,7 +86,7 @@ export default function OurlimeShowcase() {
               <Capture src={gamesCapture} alt="Ourlime's Games page listing Trini Wordle and Trini GeoGuesser" caption="Games page · screenshot" sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 100vw" />
               <Capture src={geoCapture} alt="Trini GeoGuesser start screen with Easy, Medium and Hard difficulty options" caption="Trini GeoGuesser · screenshot" sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 100vw" />
               <div className="sm:col-span-2">
-                <Capture src={wordleCapture} alt="Trini Wordle board titled Crack de lime, marked as a coming-soon preview" caption="Trini Wordle · coming soon · screenshot" sizes="(min-width: 1024px) 660px, 100vw" />
+                <Capture src={wordleCapture} alt="Trini Wordle game board with on-screen keyboard" caption="Trini Wordle · coming soon · screenshot" sizes="(min-width: 1024px) 660px, 100vw" />
               </div>
             </div>
           </article>
