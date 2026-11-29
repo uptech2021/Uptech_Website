@@ -6,6 +6,7 @@ import emailjs from "@emailjs/browser";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LatestNotice from "@/components/LatestNotice";
+import OurlimeShowcase from "@/components/OurlimeShowcase";
 import { useReveal } from "@/hooks/useReveal";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -125,6 +126,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <OurlimeShowcase />
 
       {/* STEPS */}
       <section className="py-[88px] max-sm:py-[60px] bg-navy text-white" id="how">
