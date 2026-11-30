@@ -41,12 +41,12 @@ export default function About() {
               About UpTech
             </p>
             <h1 className="text-[clamp(2.3rem,4.4vw,3.7rem)] my-[18px] mb-[22px] max-w-[14ch]">
-              Building digital solutions with purpose, creativity, and community.
+              The team building Ourlime for Trinidad and Tobago.
             </h1>
             <p className="text-[1.15rem] text-on-blue max-w-[32rem] mb-[30px] leading-[1.6]">
-              UpTech Incorporated brings together developers, designers, and digital thinkers to
-              create useful technology, support local businesses, and provide practical digital
-              services through a collaborative, forward-thinking team.
+              UpTech Incorporated is a local team of developers, designers and community
+              builders. Our main work is Ourlime: one free app where people in Trinidad and
+              Tobago can connect, shop local, learn and play.
             </p>
             <div className="flex gap-2.5 flex-wrap">
               <span className="bg-white/[.13] border border-white/[.22] backdrop-blur-[4px] py-[.55rem] px-[1.1rem] rounded-full font-bold text-[.92rem]">
@@ -90,11 +90,8 @@ export default function About() {
       {/* STRIP */}
       <div className="bg-navy text-white text-center py-5 px-6">
         <p className="font-extrabold text-[1.05rem]">
-          Your strategic partner for{" "}
-          <span className="text-accent">
-            digital growth, innovation, and real-world support
-          </span>
-          .
+          Ourlime: one place to{" "}
+          <span className="text-accent">connect, shop local, learn and play</span>.
         </p>
       </div>
 
@@ -107,34 +104,33 @@ export default function About() {
                 Who We Are
               </span>
               <h2 className="text-[clamp(1.9rem,3.4vw,3rem)] font-black tracking-[-0.025em] mb-[18px]">
-                A modern tech company focused on practical impact.
+                A Trini tech team focused on Ourlime.
               </h2>
               <p className="text-[1.075rem] text-ink-soft mb-4">
-                UpTech Incorporated was created to help individuals, businesses, and communities
-                access digital services in a simpler and more meaningful way. Our work includes
-                software development, web and app design, graphic design, marketing support, and
-                technology assistance.
+                UpTech Incorporated builds and runs Ourlime, a community network made in Trinidad
+                and Tobago. Ourlime brings together communities and polls, E-Hub storefronts, a
+                verified Market, Lime&apos;s Academy courses, E-Projects and Trini games.
               </p>
-              <p className="text-[1.075rem] text-ink-soft">We focus on useful, accessible solutions that help our clients communicate clearly, work efficiently, and grow with confidence.</p>
+              <p className="text-[1.075rem] text-ink-soft">We keep Ourlime simple to use, so anyone can join in, whatever their background.</p>
             </div>
             <div className="bg-mist border border-line rounded-card p-[30px] reveal">
               <h3 className="text-[1.2rem] mb-5">What drives us</h3>
               <div className="border-b border-line/60 pb-5 mb-5">
-                <div className="font-bold text-[1.05rem] mb-1">Digital Access</div>
+                <div className="font-bold text-[1.05rem] mb-1">Easy for everyone</div>
                 <p className="text-ink-soft text-[.95rem]">
-                  Making technology easier for everyday people and local businesses.
+                  Ourlime should be simple to use for every Trinbagonian, at any age or level of schooling.
                 </p>
               </div>
               <div className="border-b border-line/60 pb-5 mb-5">
-                <div className="font-bold text-[1.05rem] mb-1">Creative Solutions</div>
+                <div className="font-bold text-[1.05rem] mb-1">Local first</div>
                 <p className="text-ink-soft text-[.95rem]">
-                  Combining design, development, and strategy to solve real problems.
+                  Helping local sellers, teachers and creators reach people right here at home.
                 </p>
               </div>
               <div>
-                <div className="font-bold text-[1.05rem] mb-1">Community Growth</div>
+                <div className="font-bold text-[1.05rem] mb-1">Safe community</div>
                 <p className="text-ink-soft text-[.95rem]">
-                  Building services that support learning, productivity, and opportunity.
+                  Verified sellers, reviewed listings and child-safety standards built into Ourlime.
                 </p>
               </div>
             </div>

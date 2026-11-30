@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Pause, Play } from "lucide-react";
@@ -54,16 +54,36 @@ const DEMOS: Demo[] = [
     id: "elearning",
     label: "E-Learning",
     title: "Lime's Academy",
-    blurb: "Courses from Ourlime instructors that you can take at your own pace, on any connection. Filter by subject and open a course to see what you'll learn.",
+    blurb: "Students follow their learning dashboard, work through lessons and complete course work. Instructors create a course, upload files, then review and publish it.",
     href: "https://ourlime.com/eLearning",
     cta: "Open E-Learning",
     video: "/ourlime/demo-elearning.mp4",
     poster: "/ourlime/demo-elearning-poster.webp",
-    description: "Lime's Academy reel: scrolling the academy home, clicking the Information Technology filter, then opening the Introduction to computer networking course.",
+    description: "Ourlime E-Learning walkthrough: a student's learning dashboard, working on a lesson and completing course work, then an instructor creating a course, uploading files, and reviewing and publishing it.",
     steps: [
-      { at: 0, caption: "Browse Lime's Academy courses" },
-      { at: 5.2, caption: "Filter courses to Information Technology" },
-      { at: 9.6, caption: "Open a course to see what you'll learn" },
+      { at: 0, caption: "Student: my learning dashboard" },
+      { at: 5, caption: "Student: working on a lesson" },
+      { at: 10, caption: "Student: completing course work" },
+      { at: 15, caption: "Instructor: course basics" },
+      { at: 20, caption: "Instructor: upload course files" },
+      { at: 25, caption: "Instructor: review and publish" },
+    ],
+  },
+  {
+    id: "eprojects",
+    label: "E-Projects",
+    title: "Plan projects together",
+    blurb: "Create a project in a guided setup: name it, pick dates and a colour, add tasks and invite team members. Then track progress from the project dashboard.",
+    href: "https://ourlime.com/projectManagement",
+    cta: "Open E-Projects",
+    video: "/ourlime/demo-eprojects.mp4",
+    poster: "/ourlime/demo-eprojects-poster.webp",
+    description: "Ourlime E-Projects walkthrough: the Create project wizard with details, dates, colour, tasks and team members, then the project dashboard and the Your projects list.",
+    steps: [
+      { at: 0, caption: "Start a project: name, dates and colour" },
+      { at: 10, caption: "Add tasks and invite team members" },
+      { at: 20.5, caption: "Track progress on the project dashboard" },
+      { at: 26, caption: "Open tasks and project details" },
     ],
   },
   {
@@ -175,7 +195,7 @@ export default function OurlimeDemoPlayer() {
             onClick={() => selectDemo(i)}
             onKeyDown={(e) => onTabKey(e, i)}
             className={`shrink-0 rounded-full px-4 py-2 text-sm font-extrabold transition-colors ${focusRing} ${
-              i === demoIdx ? "bg-accent text-accent-ink" : "bg-white/10 text-white hover:bg-white/20"
+              i === demoIdx ? "bg-lime text-white shadow-glow-lime" : "bg-white/10 text-white hover:bg-white/20"
             }`}
           >
             {d.label}
@@ -184,10 +204,11 @@ export default function OurlimeDemoPlayer() {
       </div>
 
       <div
+        key={demo.id}
         id="ourlime-demo-panel"
         role="tabpanel"
         aria-labelledby={`ourlime-tab-${demo.id}`}
-        className="mt-6 grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-12"
+        className="limey-swap mt-6 grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-center lg:gap-12"
       >
         <div className="lg:order-first">
           <h3 className="text-[clamp(1.6rem,3vw,2.3rem)]">{demo.title}</h3>
@@ -203,7 +224,7 @@ export default function OurlimeDemoPlayer() {
                     i === stepIdx ? "bg-white/10 font-bold text-white" : "text-on-blue hover:bg-white/5"
                   }`}
                 >
-                  <span className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-extrabold ${i === stepIdx ? "bg-accent text-accent-ink" : "bg-white/15"}`}>
+                  <span className={`grid size-6 shrink-0 place-items-center rounded-full text-xs font-extrabold ${i === stepIdx ? "bg-lime text-white" : "bg-white/15"}`}>
                     {i + 1}
                   </span>
                   {s.caption}
@@ -213,7 +234,7 @@ export default function OurlimeDemoPlayer() {
           </ol>
           <a
             href={demo.href}
-            className={`mt-6 inline-flex items-center gap-1.5 rounded-full bg-accent px-5 py-2.5 font-extrabold text-accent-ink shadow-glow transition-colors hover:bg-accent-deep ${focusRing} focus-visible:outline-offset-4`}
+            className={`mt-6 inline-flex items-center gap-1.5 rounded-full limey-squeeze bg-lime px-5 py-2.5 font-extrabold text-white shadow-glow-lime transition-colors hover:bg-lime-deep ${focusRing} focus-visible:outline-offset-4`}
           >
             {demo.cta}
             <ArrowUpRight size={16} aria-hidden="true" />
@@ -275,7 +296,7 @@ export default function OurlimeDemoPlayer() {
               {DEMOS.map((d, di) => (
                 <span key={d.id} className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-white/20">
                   <span
-                    className="absolute inset-y-0 left-0 rounded-full bg-accent"
+                    className="absolute inset-y-0 left-0 rounded-full bg-lime-light"
                     style={{ width: di < demoIdx ? "100%" : di === demoIdx ? `${progress * 100}%` : "0%" }}
                   />
                 </span>

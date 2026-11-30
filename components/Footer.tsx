@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <Image src={footerLogo} alt="UpTech" width={120} height={34} className="h-[34px] mb-4" style={{ width: "auto" }} />
             <p className="text-[rgba(234,242,255,.55)] max-w-[24rem] text-[.95rem]">
-              Cooperation, Communication, Teamwork and Commitment. Your strategic partner for business growth.
+              Cooperation, Communication, Teamwork and Commitment. The team behind Ourlime.
             </p>
           </div>
           <div className="flex gap-12 flex-wrap max-md:gap-[30px]">
@@ -22,10 +22,10 @@ export default function Footer() {
               <Link href="/about" className="block text-[rgba(234,242,255,.7)] text-[.94rem] mb-[9px] font-medium transition-colors duration-150 hover:text-white">About Us</Link>
             </div>
             <div>
-              <h4 className="text-[.78rem] tracking-[.12em] uppercase text-accent font-extrabold mb-3.5">Services</h4>
-              <Link href="/services" className="block text-[rgba(234,242,255,.7)] text-[.94rem] mb-[9px] font-medium transition-colors duration-150 hover:text-white">Graphic Design</Link>
-              <Link href="/services" className="block text-[rgba(234,242,255,.7)] text-[.94rem] mb-[9px] font-medium transition-colors duration-150 hover:text-white">Marketing</Link>
-              <Link href="/services" className="block text-[rgba(234,242,255,.7)] text-[.94rem] mb-[9px] font-medium transition-colors duration-150 hover:text-white">Web / App</Link>
+              <h4 className="text-[.78rem] tracking-[.12em] uppercase text-accent font-extrabold mb-3.5">Ourlime</h4>
+              <a href="https://ourlime.com/" className="block text-[rgba(234,242,255,.7)] text-[.94rem] mb-[9px] font-medium transition-colors duration-150 hover:text-white">Visit Ourlime</a>
+              <a href="https://ourlime.com/register" className="block text-[rgba(234,242,255,.7)] text-[.94rem] mb-[9px] font-medium transition-colors duration-150 hover:text-white">Join free</a>
+              <Link href="/resources" className="block text-[rgba(234,242,255,.7)] text-[.94rem] mb-[9px] font-medium transition-colors duration-150 hover:text-white">Tutorials</Link>
             </div>
             <div>
               <h4 className="text-[.78rem] tracking-[.12em] uppercase text-accent font-extrabold mb-3.5">Contact</h4>

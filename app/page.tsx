@@ -7,37 +7,19 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import LatestNotice from "@/components/LatestNotice";
 import OurlimeShowcase from "@/components/OurlimeShowcase";
+import MeetLimey from "@/components/limey/MeetLimey";
+import OurlimeGallery from "@/components/OurlimeGallery";
+import { LimeSlice, LimeyBackdrop, LimeyMascot } from "@/components/limey/Limey";
+import ourlimeLogo from "@/public/ourlime/brand/ourlime-logo.png";
 import { useReveal } from "@/hooks/useReveal";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
-import newBgImg from "@/public/images/newbg.svg";
-import graphicServicesImg from "@/public/images/graphicservices.svg";
-import marketingImg from "@/public/images/marketing.svg";
-import webAppImg from "@/public/images/webapp.svg";
-import adminImg from "@/public/images/admin.svg";
-import consultImg from "@/public/images/consult.svg";
-import chooseImg from "@/public/images/choose.svg";
-import connectImg from "@/public/images/connect.svg";
-import receiveImg from "@/public/images/receive.svg";
 import whatsappImg from "@/public/images/whatsapp.svg";
 import instagramImg from "@/public/images/instagram.svg";
 import linkedinImg from "@/public/images/linkedin.svg";
 import facebookImg from "@/public/images/facebook.svg";
 
-const agencyServices = [
-  { title: "Graphic Design", desc: "Visually stunning designs that capture attention and communicate your brand message clearly.", img: graphicServicesImg },
-  { title: "Marketing & Sales", desc: "Marketing content designed to increase reach, attract leads, and support business growth.", img: marketingImg },
-  { title: "Web / App Development", desc: "Modern websites and apps that create smooth, reliable digital experiences.", img: webAppImg },
-  { title: "Administrative Services", desc: "Reliable business support including data entry, customer support, and virtual assistance.", img: adminImg },
-];
-
-const steps = [
-  { title: "Consult", desc: "Tell us what you need and we'll point you the right way.", img: consultImg },
-  { title: "Choose", desc: "Pick the service or package that fits your goals.", img: chooseImg },
-  { title: "Connect", desc: "We get to work and keep you in the loop throughout.", img: connectImg },
-  { title: "Receive", desc: "Get your finished result, ready to put to use.", img: receiveImg },
-];
 
 export default function Home() {
   useReveal();
@@ -60,7 +42,7 @@ export default function Home() {
     setIsLoading(true);
     emailjs.sendForm(serviceId, templateId, form.current, publicKey)
       .then(() => {
-        toast.success("Thanks for reaching out — we'll get back to you soon!");
+        toast.success("Thanks for reaching out! We'll get back to you soon!");
         form.current?.reset();
       })
       .catch(() => toast.error("Error sending email. Please try again."))
@@ -74,29 +56,38 @@ export default function Home() {
 
       {/* HERO */}
       <section className="hero-aura relative overflow-hidden text-white" style={{ background: "var(--field)" }} id="home">
+        <LimeyBackdrop />
         <div className="relative z-[2] max-w-[1200px] mx-auto px-7 grid grid-cols-1 lg:grid-cols-[1.02fr_.98fr] gap-12 items-center pt-20 pb-[84px]">
-          <div className="reveal">
-            <p className="font-extrabold text-[.82rem] tracking-[.16em] uppercase text-accent">UpTech Incorporated</p>
-            <h1 className="text-[clamp(2.3rem,4.4vw,3.7rem)] my-[18px] mb-[22px] max-w-[14ch]">Digital services built to help your business grow.</h1>
-            <p className="text-[1.15rem] text-on-blue max-w-[32rem] mb-[30px] leading-[1.6]">From branding and websites to marketing and business support, UpTech helps individuals and businesses access practical digital solutions.</p>
-            <div className="flex gap-3.5 flex-wrap">
-              <a href="#contact" className="inline-flex items-center gap-2 font-extrabold text-base py-[.92rem] px-[1.6rem] rounded-full bg-accent text-accent-ink shadow-glow cursor-pointer border-0 transition-[transform,box-shadow,background] duration-[180ms] hover:bg-accent-deep hover:-translate-y-0.5 active:translate-y-[1px] whitespace-nowrap">Connect With Us</a>
-              <a href="https://wa.me/18687104296" target="_blank" rel="noopener" className="inline-flex items-center gap-2 font-extrabold text-base py-[.92rem] px-[1.6rem] rounded-full bg-transparent text-white border-[1.5px] border-white/45 cursor-pointer transition-[transform,box-shadow,background] duration-[180ms] hover:bg-white hover:text-brand-700 hover:-translate-y-0.5 active:translate-y-[1px] whitespace-nowrap">WhatsApp Us</a>
+          <div>
+            <p style={{ "--d": "0s" } as React.CSSProperties} className="limey-rise inline-flex items-center gap-2 rounded-full bg-white/12 border border-white/25 py-1.5 pl-1.5 pr-4 font-extrabold text-[.8rem] tracking-[.14em] uppercase">
+              <span className="grid size-7 place-items-center rounded-full bg-white p-0.5"><Image src={ourlimeLogo} alt="" width={24} height={24} className="h-6 w-6 object-contain" /></span>
+              <span><span className="text-lime-zest">Ourlime</span> · built by UpTech</span>
+            </p>
+            <h1 style={{ "--d": ".12s" } as React.CSSProperties} className="limey-rise text-[clamp(2.3rem,4.4vw,3.7rem)] my-[18px] mb-[22px] max-w-[16ch]">
+              One place for Trinidad and Tobago to <span className="relative whitespace-nowrap text-lime-zest">connect<svg className="absolute -bottom-2 left-0 h-3 w-full" viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path className="limey-draw" d="M2 8 C 30 2, 60 12, 118 4" stroke="#a3e635" strokeWidth="4" fill="none" strokeLinecap="round" /></svg></span>, shop, learn and play.
+            </h1>
+            <p style={{ "--d": ".24s" } as React.CSSProperties} className="limey-rise text-[1.15rem] text-on-blue max-w-[34rem] mb-[30px] leading-[1.6]">Ourlime is a free community app made right here at home. Meet people who like what you like, buy from local sellers, take online courses, plan projects with your team, and play Trini games, all in one place.</p>
+            <div style={{ "--d": ".36s" } as React.CSSProperties} className="limey-rise flex gap-3.5 flex-wrap">
+              <a href="https://ourlime.com/register" className="limey-squeeze limey-shineinline-flex items-center gap-2 font-extrabold text-base py-[.92rem] px-[1.6rem] rounded-full bg-lime text-white shadow-glow-lime hover:bg-lime-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-zest whitespace-nowrap">
+                <LimeSlice size={22} /> Join Ourlime free
+              </a>
+              <a href="#ourlime" className="limey-squeeze inline-flex items-center gap-2 font-extrabold text-base py-[.92rem] px-[1.6rem] rounded-full bg-transparent text-white border-[1.5px] border-white/45 hover:bg-white hover:text-brand-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white whitespace-nowrap">Take the tour</a>
             </div>
-            <div className="flex flex-wrap gap-[34px] mt-10 pt-7 border-t border-white/20 max-sm:gap-[22px] max-sm:flex-col max-sm:items-start">
-              <div><div className="text-[1.7rem] font-black text-white tracking-tight">10+</div><div className="text-[.82rem] text-on-blue font-semibold tracking-[.02em]">Digital Services</div></div>
-              <div><div className="text-[1.7rem] font-black text-white tracking-tight">1-on-1</div><div className="text-[.82rem] text-on-blue font-semibold tracking-[.02em]">Personal Support</div></div>
-              <div><div className="text-[1.7rem] font-black text-white tracking-tight">Local</div><div className="text-[.82rem] text-on-blue font-semibold tracking-[.02em]">Trinidad &amp; Tobago Team</div></div>
+            <div style={{ "--d": ".48s" } as React.CSSProperties} className="limey-rise flex flex-wrap gap-[34px] mt-10 pt-7 border-t border-white/20 max-sm:gap-[22px] max-sm:flex-col max-sm:items-start">
+              <div><div className="text-[1.7rem] font-black text-lime-zest tracking-tight">Free</div><div className="text-[.82rem] text-on-blue font-semibold tracking-[.02em]">To join and use</div></div>
+              <div><div className="text-[1.7rem] font-black text-lime-zest tracking-tight">Local</div><div className="text-[.82rem] text-on-blue font-semibold tracking-[.02em]">Made in Trinidad &amp; Tobago</div></div>
+              <div><div className="text-[1.7rem] font-black text-lime-zest tracking-tight">All-in-one</div><div className="text-[.82rem] text-on-blue font-semibold tracking-[.02em]">Shop · Learn · Play</div></div>
             </div>
           </div>
-          <div className="relative flex justify-center reveal lg:order-none order-[-1] max-lg:max-w-[440px] max-lg:mx-auto">
-            <Image src={newBgImg} alt="UpTech digital services" width={440} height={440} priority className="w-full max-w-[480px] drop-shadow-[0_40px_60px_rgba(8,18,46,.4)]" style={{ height: "auto" }} />
-            <div className="absolute left-[-6px] top-[24%] max-lg:left-[-28px] max-lg:top-[8%] bg-white text-ink rounded-2xl py-[.7rem] px-[.95rem] shadow-card flex items-center gap-[.6rem] font-bold text-[.88rem] animate-float">
-              <span className="w-[34px] h-[34px] rounded-[10px] bg-mist grid place-items-center text-[1.1rem]">&#x1F4AC;</span> WhatsApp friendly
+          <div style={{ "--d": ".2s" } as React.CSSProperties} className="limey-rise relative lg:order-none order-[-1] lg:pr-6">
+            <div className="limey-float-a overflow-hidden rounded-[26px] border-4 border-white/90 bg-white shadow-card-lg">
+              <Image src="/ourlime/demo-elearning-poster.webp" alt="Ourlime learning dashboard" width={1920} height={1080} priority className="h-auto w-full" />
             </div>
-            <div className="absolute right-[-4px] bottom-[16%] max-lg:right-[-20px] max-lg:bottom-[4%] bg-white text-ink rounded-2xl py-[.7rem] px-[.95rem] shadow-card flex items-center gap-[.6rem] font-bold text-[.88rem] animate-float-delay">
-              <span className="w-[34px] h-[34px] rounded-[10px] bg-mist grid place-items-center text-[1.1rem]">&#x26A1;</span> Same-day help
+            <div className="limey-float-b absolute -bottom-8 -left-5 w-[44%] overflow-hidden rounded-[20px] border-4 border-white bg-white shadow-card max-sm:hidden">
+              <Image src="/ourlime/hero-market.webp" alt="Ourlime Market: four ways to connect" width={1200} height={900} sizes="(min-width: 1024px) 240px, 40vw" className="h-auto w-full" />
             </div>
+            <LimeyMascot className="absolute -right-6 -top-16 w-[30%] max-w-[170px] max-sm:-top-10 max-sm:w-[26%]" sizes="170px" />
+            <div className="limey-wave absolute -top-6 right-[24%] rounded-2xl rounded-br-sm bg-white px-3 py-1.5 text-sm font-extrabold text-lime-deep shadow-card max-sm:hidden">Leh we lime! 👋</div>
           </div>
         </div>
         <svg className="block w-full h-auto -mt-px" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
@@ -104,65 +95,19 @@ export default function Home() {
         </svg>
       </section>
 
-      {/* AGENCY SERVICES */}
-      <section className="py-[88px] max-sm:py-[60px] bg-mist" id="services">
-        <div className="max-w-[1200px] mx-auto px-7">
-          <div className="max-w-[640px] mb-12 reveal">
-            <span className="font-extrabold text-[.82rem] tracking-[.16em] uppercase text-brand inline-block mb-3.5">What We Do</span>
-            <h2 className="text-[clamp(1.9rem,3.4vw,3rem)] font-black tracking-[-0.025em]">More than a digital agency — your partner in growth</h2>
-            <p className="text-[1.075rem] text-ink-soft mt-3.5">Here&apos;s how we help businesses like yours move forward.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[22px]">
-            {agencyServices.map((s, i) => (
-              <div key={s.title} className="bg-paper border border-line rounded-card pt-[26px] px-6 pb-0 flex flex-col transition-[transform,box-shadow,border-color] duration-[220ms] overflow-hidden hover:-translate-y-1.5 hover:shadow-card hover:border-transparent reveal" style={{ transitionDelay: `${i * 60}ms` }}>
-                <div className="text-[.78rem] font-extrabold text-brand tracking-[.1em] mb-3">0{i + 1}</div>
-                <h3 className="text-[1.18rem] mb-2.5">{s.title}</h3>
-                <p className="text-ink-soft text-[.95rem] flex-1 mb-[18px]">{s.desc}</p>
-                <div className="mx-[-24px] bg-mist border-t border-line p-[18px]">
-                  <Image src={s.img} alt={s.title} width={200} height={118} className="w-full h-[118px] object-contain" style={{ width: "auto", height: "auto" }} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <MeetLimey />
 
       <OurlimeShowcase />
 
-      {/* STEPS */}
-      <section className="py-[88px] max-sm:py-[60px] bg-navy text-white" id="how">
-        <div className="max-w-[1200px] mx-auto px-7">
-          <div className="max-w-[640px] mx-auto text-center mb-12 reveal">
-            <span className="font-extrabold text-[.82rem] tracking-[.16em] uppercase text-accent inline-block mb-3.5">How It Works</span>
-            <h2 className="text-[clamp(1.9rem,3.4vw,3rem)] font-black tracking-[-0.025em]">Four easy steps to your solution</h2>
-            <p className="text-[1.075rem] text-on-blue mt-3.5">Freeing up your time, so you can focus on what matters most.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[22px]">
-            {steps.map((s, i) => (
-              <div key={s.title} className="bg-white/[.08] border border-white/[0.16] rounded-card p-[26px] relative transition-[transform,background] duration-[220ms] hover:-translate-y-1.5 hover:bg-white/[.14] reveal" style={{ transitionDelay: `${i * 60}ms` }}>
-                <span className="absolute top-[22px] right-6 text-[2.4rem] font-black text-white/[0.16] leading-none">{i + 1}</span>
-                <div className="w-[100px] h-[100px] max-sm:w-[80px] max-sm:h-[80px] rounded-[18px] bg-white grid place-items-center mb-5 p-2">
-                  <Image src={s.img} alt={s.title} width={64} height={64} className="object-contain" style={{ width: "auto", height: "auto" }} />
-                </div>
-                <h3 className="text-[1.2rem] mb-2">{s.title}</h3>
-                <p className="text-on-blue text-[.92rem]">{s.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <OurlimeGallery />
 
       {/* CONTACT */}
       <section className="py-[88px] max-sm:py-[60px] bg-mist" id="contact">
         <div className="max-w-[1200px] mx-auto px-7">
-          <div className="max-w-[640px] mx-auto text-center mb-12 reveal">
-            <span className="font-extrabold text-[.82rem] tracking-[.16em] uppercase text-brand inline-block mb-3.5">Get In Touch</span>
-            <h2 className="text-[clamp(1.9rem,3.4vw,3rem)] font-black tracking-[-0.025em]">Ready to take the leap?</h2>
-          </div>
           <div className="grid grid-cols-1 lg:grid-cols-[.92fr_1.08fr] rounded-card overflow-hidden shadow-card-lg bg-white border border-line reveal">
             <div className="p-[46px_44px] max-sm:p-[30px_24px]">
               <h2 className="text-[1.9rem] mb-2">Contact Us</h2>
-              <p className="text-ink-soft mb-[30px]">Your strategic partner for business growth.</p>
+              <p className="text-ink-soft mb-[30px]">Questions about Ourlime? We&apos;re here to help.</p>
               <div className="mb-[22px]">
                 <div className="text-[.76rem] font-extrabold tracking-[.1em] uppercase text-brand mb-[5px]">Email</div>
                 <div className="font-semibold text-[1.02rem]"><a href="mailto:uptechincorp@gmail.com">uptechincorp@gmail.com</a></div>

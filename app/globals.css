@@ -30,6 +30,51 @@ body[data-grad="vivid"]  { --field: linear-gradient(145deg,#5A9BFF 0%,#2D63CC 60
 /* ============ JS-DRIVEN CLASSES ============ */
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
+/* ============ LIMEY MOTION LAYER ============ */
+@keyframes limey-bob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-14px) rotate(2deg); } }
+@keyframes limey-drift { 0%,100% { transform: translate(0,0) rotate(0deg); } 50% { transform: translate(10px,-18px) rotate(18deg); } }
+@keyframes limey-spin { to { transform: rotate(360deg); } }
+@keyframes limey-blob { 0%,100% { border-radius: 58% 42% 51% 49% / 46% 56% 44% 54%; transform: scale(1); } 50% { border-radius: 44% 56% 41% 59% / 58% 43% 57% 42%; transform: scale(1.06); } }
+@keyframes limey-wave { 0%,100% { transform: rotate(0deg); } 20% { transform: rotate(-14deg); } 40% { transform: rotate(10deg); } 60% { transform: rotate(-6deg); } }
+@keyframes limey-pop { 0% { opacity: 0; transform: translateY(18px) scale(.85); } 70% { transform: translateY(-4px) scale(1.04); } 100% { opacity: 1; transform: none; } }
+.limey-bob   { animation: limey-bob 6s ease-in-out infinite; }
+.limey-drift { animation: limey-drift 9s ease-in-out infinite; }
+.limey-spin  { animation: limey-spin 40s linear infinite; }
+.limey-blob  { animation: limey-blob 12s ease-in-out infinite; }
+.limey-wave  { animation: limey-wave 2.6s ease-in-out 1.2s 2; transform-origin: 70% 90%; }
+/* Juicy squeeze on hover/focus */
+.limey-squeeze { transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease; }
+.limey-squeeze:hover, .limey-squeeze:focus-visible { transform: scale(1.04, .97) translateY(-3px); }
+.limey-squeeze:active { transform: scale(.96, 1.03); }
+/* Section entrance with a little bounce */
+.reveal.in.limey-pop-in { animation: limey-pop .7s cubic-bezier(.34,1.56,.64,1) both; }
+/* Staggered entrance for hero content (set --d for delay) */
+@keyframes limey-rise { from { opacity: 0; transform: translateY(26px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+.limey-rise { opacity: 0; animation: limey-rise .8s cubic-bezier(.22,1,.36,1) var(--d, 0s) forwards; }
+/* Hand-drawn underline that draws itself */
+@keyframes limey-draw { from { stroke-dashoffset: 140; } to { stroke-dashoffset: 0; } }
+.limey-draw { stroke-dasharray: 140; stroke-dashoffset: 140; animation: limey-draw 1s cubic-bezier(.65,0,.35,1) 1s forwards; }
+/* Product cards: slow independent float */
+@keyframes limey-float-a { 0%,100% { transform: translateY(0) rotate(1.5deg); } 50% { transform: translateY(-10px) rotate(.5deg); } }
+@keyframes limey-float-b { 0%,100% { transform: translateY(0) rotate(-4deg); } 50% { transform: translateY(8px) rotate(-3deg); } }
+.limey-float-a { animation: limey-float-a 8s ease-in-out infinite; }
+.limey-float-b { animation: limey-float-b 7s ease-in-out infinite; }
+/* Content swap (tabs) */
+@keyframes limey-swap { from { opacity: 0; transform: translateY(10px) scale(.985); } to { opacity: 1; transform: none; } }
+.limey-swap { animation: limey-swap .5s cubic-bezier(.22,1,.36,1) both; }
+/* Gentle shine sweep on primary buttons */
+.limey-shine { position: relative; overflow: hidden; isolation: isolate; }
+.limey-shine::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.45) 50%, transparent 65%); transform: translateX(-120%); transition: transform .7s ease; }
+.limey-shine:hover::after { transform: translateX(120%); }
+@media (prefers-reduced-motion: reduce) {
+  .limey-bob, .limey-drift, .limey-spin, .limey-blob, .limey-wave, .reveal.in.limey-pop-in, .limey-float-a, .limey-float-b, .limey-swap { animation: none !important; }
+  .limey-rise { animation: none !important; opacity: 1 !important; }
+  .limey-draw { animation: none !important; stroke-dashoffset: 0 !important; }
+  .limey-shine::after { display: none; }
+  .limey-squeeze, .limey-squeeze:hover, .limey-squeeze:active { transform: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
+
 header.scrolled { border-color: #DDE7F7 !important; box-shadow: 0 2px 8px rgba(12,31,70,.06); }
 .no-scroll { overflow: hidden; }
 

@@ -11,7 +11,7 @@ const linkClass =
 
 function Capture({ src, alt, caption, sizes }: { src: typeof geoCapture; alt: string; caption: string; sizes: string }) {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-line bg-white shadow-card">
+    <figure className="limey-squeeze overflow-hidden rounded-2xl border-2 border-lime-light/40 bg-white shadow-card hover:border-lime">
       <Image src={src} alt={alt} sizes={sizes} className="h-auto w-full" />
       <figcaption className="border-t border-line px-4 py-2.5 text-xs font-semibold text-ink-soft">{caption}</figcaption>
     </figure>
@@ -20,9 +20,9 @@ function Capture({ src, alt, caption, sizes }: { src: typeof geoCapture; alt: st
 
 export default function OurlimeShowcase() {
   return (
-    <section id="ourlime" aria-labelledby="ourlime-heading" className="scroll-mt-24 bg-white py-16 sm:py-24">
+    <section id="ourlime" aria-labelledby="ourlime-heading" className="relative scroll-mt-24 bg-lime-wash py-16 sm:py-24">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-7">
-        <div className="overflow-hidden rounded-[28px] border border-line bg-mist shadow-card">
+        <div className="reveal overflow-hidden rounded-[32px] border-2 border-lime-light/50 bg-mist shadow-[0_40px_80px_-40px_rgba(4,120,87,.55)]">
           {/* Intro */}
           <div className="flex flex-col gap-6 bg-navy px-6 pt-8 pb-8 text-white sm:px-10 sm:pt-10 lg:flex-row lg:items-end lg:justify-between lg:px-12 lg:pt-12">
             <div>
@@ -30,7 +30,7 @@ export default function OurlimeShowcase() {
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white p-1.5">
                   <Image src={ourlimeLogo} alt="" className="h-full w-full object-contain" sizes="28px" />
                 </span>
-                <p className="text-sm font-extrabold tracking-[.12em] text-accent uppercase">Built by UpTech</p>
+                <p className="text-sm font-extrabold tracking-[.12em] text-lime-zest uppercase">Built by UpTech</p>
               </div>
               <h2 id="ourlime-heading" className="text-[clamp(2.5rem,5vw,4.4rem)]">Meet Ourlime</h2>
               <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-on-blue">
@@ -40,7 +40,7 @@ export default function OurlimeShowcase() {
             <div className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-4">
               <a
                 href="https://ourlime.com/"
-                className="inline-flex rounded-full border-2 border-accent px-6 py-2.5 font-extrabold text-accent transition-colors hover:bg-accent hover:text-accent-ink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+                className="inline-flex rounded-full border-2 border-lime-zest px-6 py-2.5 font-extrabold text-lime-zest transition-colors hover:bg-lime-zest hover:text-navy limey-squeeze focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
               >
                 Explore Ourlime
               </a>
@@ -51,7 +51,7 @@ export default function OurlimeShowcase() {
           <OurlimeDemoPlayer />
 
           {/* Games */}
-          <article aria-labelledby="ourlime-games" className="grid gap-8 p-6 sm:p-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-12 lg:p-12">
+          <article aria-labelledby="ourlime-games" className="reveal grid gap-8 p-6 sm:p-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-12 lg:p-12">
             <div>
               <p className="text-sm font-extrabold tracking-[.12em] text-brand-700 uppercase">Games with local flavour</p>
               <h3 id="ourlime-games" className="mt-3 text-[clamp(1.6rem,3vw,2.3rem)] text-ink">Games made for Trinidad and Tobago</h3>
@@ -85,7 +85,7 @@ export default function OurlimeShowcase() {
             <div className="grid items-start gap-4 sm:grid-cols-2">
               <Capture src={gamesCapture} alt="Ourlime's Games page listing Trini Wordle and Trini GeoGuesser" caption="Games page · screenshot" sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 100vw" />
               <Capture src={geoCapture} alt="Trini GeoGuesser start screen with Easy, Medium and Hard difficulty options" caption="Trini GeoGuesser · screenshot" sizes="(min-width: 1024px) 320px, (min-width: 640px) 45vw, 100vw" />
-              <div className="sm:col-span-2">
+              <div className="sm:col-span-2 mx-auto w-full max-w-[340px]">
                 <Capture src={wordleCapture} alt="Trini Wordle game board with on-screen keyboard" caption="Trini Wordle · coming soon · screenshot" sizes="(min-width: 1024px) 660px, 100vw" />
               </div>
             </div>

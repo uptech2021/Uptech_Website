@@ -19,6 +19,8 @@ export default {
         accent: { DEFAULT: "#FDE047", deep: "#F4C500", ink: "#11203F" },
         ink: { DEFAULT: "#0E1B33", soft: "#4A5876" },
         "on-blue": "#EAF2FF",
+        // Ourlime brand greens (Ourlime-Web tailwind.config.ts: greenTheme / darkGreenTheme / lightGreenTheme)
+        lime: { DEFAULT: "#10b981", deep: "#047857", light: "#34d399", zest: "#a3e635", wash: "#ecfdf5" },
       },
       borderRadius: {
         card: "22px",
@@ -29,6 +31,7 @@ export default {
         "card-lg": "0 40px 80px -34px rgba(12,31,70,.55)",
         glow: "0 10px 24px -10px rgba(244,197,0,.8)",
         "glow-blue": "0 12px 26px -12px rgba(68,140,255,.85)",
+        "glow-lime": "0 14px 30px -12px rgba(16,185,129,.75)",
       },
       fontFamily: {
         sans: ['"THICCCBOI"', "-apple-system", "BlinkMacSystemFont", '"Segoe UI"', "sans-serif"],
