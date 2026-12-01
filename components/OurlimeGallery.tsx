@@ -2,12 +2,12 @@ import Image from "next/image";
 import { LimeSlice } from "@/components/limey/Limey";
 
 const shots = [
-  { src: "/ourlime/gallery/ehub-1.webp", alt: "E-Hub home: find products from businesses across Trinidad and Tobago", label: "E-Hub storefronts", wide: true },
+  { src: "/ourlime/gallery/ehub-1.webp", alt: "E-Hub home: find products from businesses across Trinidad and Tobago", label: "E-Hub storefronts" },
   { src: "/ourlime/gallery/geo.webp", alt: "Trini GeoGuesser difficulty picker", label: "Trini GeoGuesser" },
   { src: "/ourlime/gallery/market-2.webp", alt: "Pets for Adoption in the Ourlime Market", label: "Pets for Adoption" },
   { src: "/ourlime/gallery/elearning-3.webp", alt: "Math for CSEC course page in Lime's Academy", label: "Lime's Academy courses" },
   { src: "/ourlime/gallery/ehub-3.webp", alt: "Wireless Bluetooth Headphones product page on E-Hub", label: "Product pages" },
-  { src: "/ourlime/gallery/register-1.webp", alt: "Welcome to Ourlime sign-up screen", label: "Free sign-up", wide: true },
+  { src: "/ourlime/gallery/register-1.webp", alt: "Welcome to Ourlime sign-up screen", label: "Free sign-up" },
 ];
 
 export default function OurlimeGallery() {
@@ -27,16 +27,17 @@ export default function OurlimeGallery() {
         </div>
         <ul className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {shots.map((s, i) => (
-            <li key={s.src} className={`reveal limey-pop-in ${s.wide ? "lg:col-span-2" : ""}`} style={{ animationDelay: `${(i % 3) * 90}ms` }}>
+            <li key={s.src} className="reveal limey-pop-in" style={{ animationDelay: `${(i % 3) * 90}ms` }}>
               <figure className="group h-full overflow-hidden rounded-[24px] border-2 border-lime-light/40 bg-white shadow-[0_24px_50px_-32px_rgba(4,120,87,.55)] transition-colors hover:border-lime">
                 <div className="relative overflow-hidden">
                   <Image
                     src={s.src}
                     alt={s.alt}
-                    width={1200}
-                    height={900}
-                    sizes={s.wide ? "(min-width: 1024px) 760px, (min-width: 640px) 50vw, 100vw" : "(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"}
-                    className={`w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04] ${s.wide ? "aspect-[16/9]" : "aspect-[4/3]"}`}
+                    width={1600}
+                    height={1200}
+                    unoptimized
+                    sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw"
+                    className="block aspect-[4/3] h-auto w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
                 </div>
                 <figcaption className="flex items-center gap-2 border-t border-lime-light/30 px-4 py-3 text-sm font-bold text-ink">

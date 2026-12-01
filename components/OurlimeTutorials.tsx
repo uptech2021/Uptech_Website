@@ -1,4 +1,5 @@
 import { PlayCircle } from "lucide-react";
+import FullscreenVideo from "@/components/FullscreenVideo";
 
 // Full-length walkthroughs hosted on this site.
 const videoTutorials = [
@@ -12,7 +13,7 @@ const videoTutorials = [
     title: "E-Projects: start and manage a project",
     desc: "Create a project step by step: name, dates, colour, tasks and team. Then track it from the project dashboard.",
     src: "/ourlime/tutorial-eprojects.mp4",
-    poster: "/ourlime/demo-eprojects-poster.webp",
+    poster: "/ourlime/tutorial-eprojects-poster.webp",
   },
 ];
 
@@ -39,9 +40,7 @@ export default function OurlimeTutorials() {
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
           {videoTutorials.map((v) => (
             <figure key={v.src} className="overflow-hidden rounded-card border-2 border-lime-light/40 bg-white shadow-card">
-              <video controls playsInline preload="none" poster={v.poster} className="block aspect-video w-full bg-navy-deep object-contain" aria-label={v.title}>
-                <source src={v.src} type="video/mp4" />
-              </video>
+              <FullscreenVideo src={v.src} poster={v.poster} label={v.title} className="block aspect-video w-full bg-navy-deep object-contain" />
               <figcaption className="p-5">
                 <h3 className="text-[1.15rem] text-ink">{v.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-ink-soft">{v.desc}</p>

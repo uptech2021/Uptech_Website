@@ -81,7 +81,7 @@ export default function Home() {
           </div>
           <div style={{ "--d": ".2s" } as React.CSSProperties} className="limey-rise relative lg:order-none order-[-1] lg:pr-6">
             <div className="limey-float-a overflow-hidden rounded-[26px] border-4 border-white/90 bg-white shadow-card-lg">
-              <Image src="/ourlime/demo-elearning-poster.webp" alt="Ourlime learning dashboard" width={1920} height={1080} priority className="h-auto w-full" />
+              <Image src="/ourlime/gallery/ehub-1.webp" alt="Ourlime E-Hub: find products from businesses across Trinidad and Tobago" width={1200} height={900} priority sizes="(min-width: 1024px) 560px, 100vw" className="h-auto w-full" />
             </div>
             <div className="limey-float-b absolute -bottom-8 -left-5 w-[44%] overflow-hidden rounded-[20px] border-4 border-white bg-white shadow-card max-sm:hidden">
               <Image src="/ourlime/hero-market.webp" alt="Ourlime Market: four ways to connect" width={1200} height={900} sizes="(min-width: 1024px) 240px, 40vw" className="h-auto w-full" />
@@ -119,9 +119,9 @@ export default function Home() {
               <div className="flex gap-3 mt-[30px]">
                 {[
                   { href: "https://wa.me/18687104296", label: "WhatsApp", img: whatsappImg },
-                  { href: "https://www.instagram.com/uptechincorp/", label: "Instagram", img: instagramImg },
+                  { href: "https://www.instagram.com/OurlimeTT/", label: "Instagram", img: instagramImg },
                   { href: "https://www.linkedin.com/in/uptechincorp/", label: "LinkedIn", img: linkedinImg },
-                  { href: "https://www.facebook.com/uptech.trendz", label: "Facebook", img: facebookImg },
+                  { href: "https://www.facebook.com/OurlimeTT", label: "Facebook", img: facebookImg },
                 ].map((s) => (
                   <a key={s.label} href={s.href} target="_blank" rel="noopener" aria-label={s.label} className="w-11 h-11 rounded-xl bg-mist grid place-items-center transition-all duration-[180ms] border border-line hover:bg-brand hover:-translate-y-[3px] group">
                     <Image src={s.img} alt={s.label} width={20} height={20} className="w-5 h-5 group-hover:brightness-0 group-hover:invert" style={{ width: "auto", height: "auto" }} />

@@ -19,12 +19,15 @@ export async function POST(request: Request) {
   const user = await requireRole(["super_admin"]);
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const body = await request.json().catch(() => null);
-  const snap = await ref().get();
-  const current: TeamMember[] = Array.isArray(snap.data()?.members) ? snap.data()!.members : DEFAULT_TEAM;
-  const member = cleanTeamMember(body, current.length);
-  if (!member) return NextResponse.json({ error: "Name, position and team are required." }, { status: 400 });
-  const created = { id: randomUUID(), ...member, order: current.length };
-  await ref().set({ members: [...current, created], updatedAt: new Date(), updatedBy: user.uid });
+  if (!cleanTeamMember(body)) return NextResponse.json({ error: "Name, position and team are required." }, { status: 400 });
+  // Transaction: concurrent adds/deletes can't overwrite each other.
+  const created = await adminFirestore.runTransaction(async (tx) => {
+    const data = (await tx.get(ref())).data();
+    const current: TeamMember[] = Array.isArray(data?.members) ? data!.members : DEFAULT_TEAM;
+    const member = { id: randomUUID(), ...cleanTeamMember(body, current.length)!, order: current.length };
+    tx.set(ref(), { members: [...current, member], updatedAt: new Date(), updatedBy: user.uid });
+    return member;
+  });
   await audit(user.uid, "team_member_created", "teamMember", created.id, created);
   return NextResponse.json({ member: created }, { status: 201 });
 }

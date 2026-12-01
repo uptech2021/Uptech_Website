@@ -214,21 +214,21 @@ export default function About() {
       </section>
 
       {/* TEAM */}
-      <section className="py-[88px] max-sm:py-[60px] bg-navy text-white">
+      <section id="team" className="scroll-mt-24 py-[88px] max-sm:py-[60px] bg-navy text-white">
         <div className="max-w-[1200px] mx-auto px-7">
           <div className="text-center reveal">
             <span className="font-extrabold text-[.82rem] tracking-[.16em] uppercase text-accent">
               Our Team
             </span>
             <h2 className="text-[clamp(1.9rem,3.4vw,3rem)] font-black tracking-[-0.025em]">
-              Meet the people behind UpTech
+              Meet the people behind Ourlime
             </h2>
             <p className="text-[1.075rem] text-on-blue mt-3.5">
               Leadership, software engineering, design, human resources, and social media — working together.
             </p>
           </div>
           {teamSections.map((section) => (
-            <div key={section.title} className="mt-12 reveal">
+            <div key={section.title} className="mt-12 limey-swap">
               <h3 className="text-[1.2rem] mb-5">{section.title}</h3>
               <div className={`${section.members.length <= 2 ? "flex flex-wrap justify-center" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"} gap-5`}>
                 {section.members.map((m) => (

@@ -50,6 +50,33 @@ export default function OurlimeShowcase() {
           {/* Demo walkthroughs */}
           <OurlimeDemoPlayer />
 
+          {/* Vertical teaser */}
+          <article aria-labelledby="ourlime-teaser" className="reveal grid items-center gap-8 border-b border-line bg-white p-6 sm:p-10 lg:grid-cols-[1fr_auto] lg:gap-14 lg:p-12">
+            <div>
+              <p className="text-sm font-extrabold tracking-[.12em] text-lime-deep uppercase">Watch in 20 seconds</p>
+              <h3 id="ourlime-teaser" className="mt-3 text-[clamp(1.6rem,3vw,2.3rem)] text-ink">Plan a project with your team</h3>
+              <p className="mt-4 max-w-[46ch] leading-relaxed text-ink-soft">
+                Pick a starting point, name it, and Ourlime adds the milestones and tasks for you. One tap and your team can get to work.
+              </p>
+              <a href="https://ourlime.com/projectManagement" className="limey-squeeze limey-shine mt-6 inline-flex rounded-full bg-lime px-6 py-3 font-extrabold text-white shadow-glow-lime hover:bg-lime-deep focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime-deep">
+                Try E-Projects free
+              </a>
+            </div>
+            <figure className="mx-auto w-[min(300px,80vw)] overflow-hidden rounded-[34px] border-[6px] border-navy bg-navy shadow-card-lg">
+              <video controlsList="nodownload nofullscreen noremoteplayback" disablePictureInPicture
+                controls
+                muted
+                playsInline
+                preload="none"
+                poster="/ourlime/teaser-eprojects-vertical-poster.webp"
+                className="block aspect-[9/16] w-full bg-navy object-cover"
+                aria-label="Ourlime E-Projects teaser: pick a starting point, name your project, get starter tasks, create it, and see it ready"
+              >
+                <source src="/ourlime/teaser-eprojects-vertical.mp4" type="video/mp4" />
+              </video>
+            </figure>
+          </article>
+
           {/* Games */}
           <article aria-labelledby="ourlime-games" className="reveal grid gap-8 p-6 sm:p-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-12 lg:p-12">
             <div>

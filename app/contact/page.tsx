@@ -203,7 +203,7 @@ export default function Contact() {
                     img: whatsappIcon,
                   },
                   {
-                    href: "https://www.instagram.com/uptechincorp/",
+                    href: "https://www.instagram.com/OurlimeTT/",
                     label: "Instagram",
                     img: instagramIcon,
                   },
@@ -213,7 +213,7 @@ export default function Contact() {
                     img: linkedinIcon,
                   },
                   {
-                    href: "https://www.facebook.com/uptech.trendz",
+                    href: "https://www.facebook.com/OurlimeTT",
                     label: "Facebook",
                     img: facebookIcon,
                   },

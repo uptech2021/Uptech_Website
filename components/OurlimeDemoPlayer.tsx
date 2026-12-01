@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, Pause, Play } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 
 type Step = { at: number; caption: string };
 type Demo = {
@@ -67,23 +67,6 @@ const DEMOS: Demo[] = [
       { at: 15, caption: "Instructor: course basics" },
       { at: 20, caption: "Instructor: upload course files" },
       { at: 25, caption: "Instructor: review and publish" },
-    ],
-  },
-  {
-    id: "eprojects",
-    label: "E-Projects",
-    title: "Plan projects together",
-    blurb: "Create a project in a guided setup: name it, pick dates and a colour, add tasks and invite team members. Then track progress from the project dashboard.",
-    href: "https://ourlime.com/projectManagement",
-    cta: "Open E-Projects",
-    video: "/ourlime/demo-eprojects.mp4",
-    poster: "/ourlime/demo-eprojects-poster.webp",
-    description: "Ourlime E-Projects walkthrough: the Create project wizard with details, dates, colour, tasks and team members, then the project dashboard and the Your projects list.",
-    steps: [
-      { at: 0, caption: "Start a project: name, dates and colour" },
-      { at: 10, caption: "Add tasks and invite team members" },
-      { at: 20.5, caption: "Track progress on the project dashboard" },
-      { at: 26, caption: "Open tasks and project details" },
     ],
   },
   {
@@ -251,7 +234,7 @@ export default function OurlimeDemoPlayer() {
                 {demo.href.replace("https://", "")}
               </span>
             </div>
-            <video
+            <video controlsList="nodownload nofullscreen noremoteplayback" disablePictureInPicture onContextMenu={(e) => e.preventDefault()}
               key={demo.id}
               ref={videoRef}
               src={demo.video}
@@ -275,17 +258,7 @@ export default function OurlimeDemoPlayer() {
             <button type="button" onClick={() => setWantPlay((p) => !p)} aria-label={wantPlay ? "Pause demo video" : "Play demo video"} className={iconBtn}>
               {wantPlay ? <Pause size={18} aria-hidden="true" /> : <Play size={18} aria-hidden="true" />}
             </button>
-            <button
-              type="button"
-              onClick={() => {
-                const v = videoRef.current;
-                if (v?.requestFullscreen) v.requestFullscreen().catch(() => {});
-              }}
-              aria-label="View demo video fullscreen"
-              className={iconBtn}
-            >
-              <Maximize2 size={18} aria-hidden="true" />
-            </button>
+
             <button type="button" onClick={() => selectDemo((demoIdx - 1 + DEMOS.length) % DEMOS.length)} aria-label="Previous demo" className={iconBtn}>
               <ChevronLeft size={18} aria-hidden="true" />
             </button>
